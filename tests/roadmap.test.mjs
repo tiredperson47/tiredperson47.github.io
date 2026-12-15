@@ -25,13 +25,29 @@ function actual() {
   return readRegistry(...sources, new Set());
 }
 
-test('the migrated registry preserves all existing legacy IDs and paths', () => {
-  const { milestones, ids, edges, skillTree } = actual();
-  const imported = milestones.filter(({ legacyId }) => legacyId);
-  assert.equal(imported.length, 18);
-  assert.ok(edges.some(({ source, target }) => source === 'start' && target === 'swift'));
-  assert.equal(ids.get('15'), ids.get('shelf-loading'));
-  assert.equal(imported.every(({ id, description }) => skillTree[id] && description), true);
+test('the registry preserves legacy URLs for retained milestones', () => {
+  const { ids } = actual();
+  const legacyMilestones = {
+    1: 'start',
+    2: 'ncae-cybergames',
+    4: 'dante-pro-labs',
+    5: 'zephyr-pro-labs',
+    6: 'itc',
+    7: 'cptc',
+    8: 'ccdc',
+    9: 'crto',
+    10: 'crtl',
+    11: 'swift',
+    12: 'tiktok-usds-internship',
+    13: 'yggdrasil-c2',
+    15: 'shelf-loading',
+    16: 'ai-red-teamer-htb',
+    17: 'agent-breaker',
+    18: 'ml-phishing-classifier',
+  };
+  for (const [alias, id] of Object.entries(legacyMilestones)) {
+    assert.equal(ids.get(alias)?.id, id, 'legacy milestone ' + alias);
+  }
 });
 
 test('registry reports invalid dates, files, IDs, endpoints and progression cycles; related cycles work', () => {
@@ -127,26 +143,29 @@ test('both layouts preserve complete footprints, wrap real font metrics, and mai
 
 test('routes round only the corners of orthogonal paths and avoid milestone footprints', () => {
   const { milestones, edges, skillTree } = actual();
-  for (const [view, layout] of Object.entries(layoutRoadmap(milestones, edges, skillTree, now))) {
+  for (const layout of Object.values(layoutRoadmap(milestones, edges, skillTree, now))) {
     const routes = routeEdges(layout, edges);
     const index = obstacleIndex(layout);
     assert.deepEqual(routes, routeEdges(layout, edges));
     assert.equal(routes.length, edges.length);
     assert.equal(routes.filter(({ fallback }) => fallback).length, 0);
-    if (view === 'tree') {
-      const upper = layout.points.find(({ id }) => id === 'crto');
-      const lower = layout.points.find(({ id }) => id === 'crtl');
-      const caption = upper.regions.find(({ kind }) => kind === 'label');
-      const vertical = routes.find(({ source, target }) => source === upper.id && target === lower.id);
-      assert.equal(vertical.d, `M ${upper.x} ${caption.y + caption.height} L ${lower.x} ${lower.y - TILE_HALF_SIZE}`);
-    }
-    assert.ok(routes.some(({ d }) => d.includes(' Q ')));
     for (const { source, target, points, d, polyline } of routes) {
       assert.doesNotMatch(d, / C /);
       assert.ok(polyline.slice(1).every((p, i) => p.x === polyline[i].x || p.y === polyline[i].y));
       assert.equal(pathObstacles(points, index, source, target).size, 0);
     }
   }
+});
+
+test('a vertical connector runs from the upper caption to the lower tile', () => {
+  const positions = { upper: { x: 100, y: 0 }, lower: { x: 100, y: 180 } };
+  const milestones = Object.keys(positions).map((id) => ({ id, title: id }));
+  const relationships = [{ source: 'upper', target: 'lower', type: 'prerequisite' }];
+  const { tree } = layoutRoadmap(milestones, relationships, positions, now);
+  const [upper, lower] = tree.points;
+  const caption = upper.regions.find(({ kind }) => kind === 'label');
+  const [route] = routeEdges(tree, relationships);
+  assert.equal(route.d, `M ${upper.x} ${caption.y + caption.height} L ${lower.x} ${lower.y - TILE_HALF_SIZE}`);
 });
 
 test('a detour rounds around an intervening tile while a straight route stays straight', () => {
@@ -343,18 +362,22 @@ test('planned progression lights the full path into the selection', () => {
   assert.deepEqual([...selectionWave('goal', graph, new Set(['start', 'experience', 'goal'])).nodes.keys()], ['goal', 'start']);
 });
 
-test('SWIFT and ITC highlight only their authored predecessor paths', () => {
-  const { milestones, edges } = actual();
-  const graph = graphIndex(milestones, edges);
-  const visible = new Set(milestones.map(({ id }) => id));
-  const swift = selectionWave('swift', graph, visible);
-  assert.deepEqual([...swift.edges.keys()], ['start:swift:progression']);
-  assert.deepEqual([...swift.nodes.keys()].sort(), ['start', 'swift']);
-  const itc = selectionWave('itc', graph, visible);
-  assert.deepEqual([...itc.nodes.keys()].sort(), ['itc', 'ncae-cybergames', 'start', 'swift']);
-  assert.deepEqual([...itc.edges.keys()].sort(), [
-    'ncae-cybergames:itc:progression', 'start:swift:progression',
-    'swift:itc:progression', 'swift:ncae-cybergames:progression',
+test('a branched path highlights each predecessor route up to the selection', () => {
+  const visible = new Set(['start', 'junction', 'branch', 'goal']);
+  const graph = graphIndex([...visible].map((id) => ({ id })), [
+    { source: 'start', target: 'junction', type: 'progression' },
+    { source: 'junction', target: 'branch', type: 'progression' },
+    { source: 'junction', target: 'goal', type: 'progression' },
+    { source: 'branch', target: 'goal', type: 'progression' },
+  ]);
+  const junction = selectionWave('junction', graph, visible);
+  assert.deepEqual([...junction.edges.keys()], ['start:junction:progression']);
+  assert.deepEqual([...junction.nodes.keys()].sort(), ['junction', 'start']);
+  const goal = selectionWave('goal', graph, visible);
+  assert.deepEqual([...goal.nodes.keys()].sort(), ['branch', 'goal', 'junction', 'start']);
+  assert.deepEqual([...goal.edges.keys()].sort(), [
+    'branch:goal:progression', 'junction:branch:progression',
+    'junction:goal:progression', 'start:junction:progression',
   ]);
 });
 
