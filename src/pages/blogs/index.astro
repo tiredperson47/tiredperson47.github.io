@@ -1,0 +1,131 @@
+---
+import WorkspaceLayout from '../../layouts/WorkspaceLayout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { articleSummary, getArticles } from '../../lib/content';
+import { labelFor } from '../../lib/labels.mjs';
+
+const articles = (await getArticles()).map(articleSummary);
+const tags = [...new Set(articles.flatMap((article) => article.tags))].sort();
+const categories = [...new Set(articles.map((article) => article.category))].sort();
+---
+<WorkspaceLayout title="Blogs" trail="blogs" description="Technical investigations, lab write-ups, and competition reports by Ryan Wong.">
+  <h1>Blogs</h1>
+  <p class="muted">Technical investigations, lab write-ups, and competition reports.</p>
+  <div id="archive-controls" hidden>
+    <div class="row archive-controls">
+      <input type="search" id="research-query" aria-label="Search blogs" placeholder="Search blogs, techniques, and topics…" autocomplete="off" />
+      <select id="research-category" aria-label="Article category">
+        <option value="">All categories</option>
+        {categories.map((category) => <option value={category}>{labelFor(category)}</option>)}
+      </select>
+      <select id="research-sort" aria-label="Sort articles">
+        <option value="newest">Newest</option>
+        <option value="oldest">Oldest</option>
+        <option value="title">Title</option>
+      </select>
+    </div>
+    <div class="row archive-filters" role="group" aria-label="Filter by topic">
+      <button type="button" class="tag" data-tag="" aria-pressed="true">All topics</button>
+      {tags.map((tag) => <button type="button" class="tag" data-tag={tag} aria-pressed="false">{labelFor(tag)}</button>)}
+    </div>
+  </div>
+  <p id="research-count" class="mono card-meta results-label" role="status">{articles.length} entries</p>
+  <div id="research-results">
+    {articles.map((article) => (
+      <div class="research-result" data-article={JSON.stringify(article)}>
+        <ArticleCard article={article} />
+      </div>
+    ))}
+  </div>
+  <section class="card" id="research-empty" hidden>
+    <p>No articles match your filters.</p>
+    <button type="button" id="research-reset">Clear filters</button>
+  </section>
+</WorkspaceLayout>
+
+<script>
+  import { articleMatches } from '../../features/research/search.mjs';
+
+  const controls = document.querySelector<HTMLElement>('#archive-controls')!;
+  const query = document.querySelector<HTMLInputElement>('#research-query')!;
+  const category = document.querySelector<HTMLSelectElement>('#research-category')!;
+  const sort = document.querySelector<HTMLSelectElement>('#research-sort')!;
+  const count = document.querySelector<HTMLElement>('#research-count')!;
+  const results = document.querySelector<HTMLElement>('#research-results')!;
+  const empty = document.querySelector<HTMLElement>('#research-empty')!;
+  const tags = [...controls.querySelectorAll<HTMLButtonElement>('[data-tag]')];
+  const selected = new Set<string>();
+  const cards = [...results.querySelectorAll<HTMLElement>('[data-article]')]
+    .map((element) => ({ element, article: JSON.parse(element.dataset.article!) }));
+
+  function readUrl() {
+    const { searchParams } = new URL(location.href);
+    selected.clear();
+    for (const tag of searchParams.getAll('tag')) selected.add(tag);
+    query.value = searchParams.get('q') ?? '';
+    category.value = searchParams.get('category') ?? '';
+    sort.value = searchParams.get('sort') ?? 'newest';
+    if (!category.value) category.value = '';
+    if (!sort.value) sort.value = 'newest';
+  }
+
+  function render(updateUrl = true) {
+    if (updateUrl) {
+      const url = new URL(location.href);
+      for (const key of ['q', 'category', 'sort', 'tag']) url.searchParams.delete(key);
+      if (query.value.trim()) url.searchParams.set('q', query.value.trim());
+      if (category.value) url.searchParams.set('category', category.value);
+      if (sort.value !== 'newest') url.searchParams.set('sort', sort.value);
+      for (const tag of selected) url.searchParams.append('tag', tag);
+      history.replaceState(history.state, '', url);
+    }
+
+    for (const button of tags) {
+      const tag = button.dataset.tag!;
+      button.setAttribute('aria-pressed', String(tag ? selected.has(tag) : !selected.size));
+    }
+
+    const ordered = [...cards].sort((a, b) => {
+      const titleOrder = a.article.title.localeCompare(b.article.title);
+      const aDate = a.article.publishedAt;
+      const bDate = b.article.publishedAt;
+      if (sort.value === 'title' || (!aDate && !bDate)) return titleOrder;
+      if (!aDate) return 1;
+      if (!bDate) return -1;
+      return (sort.value === 'oldest' ? aDate.localeCompare(bDate) : bDate.localeCompare(aDate)) || titleOrder;
+    });
+    let visible = 0;
+    for (const { element, article } of ordered) {
+      const matches = articleMatches(article, query.value) &&
+        (!category.value || article.category === category.value) &&
+        [...selected].every((tag) => article.tags.includes(tag));
+      element.hidden = !matches;
+      visible += Number(matches);
+      results.append(element);
+    }
+    empty.hidden = visible > 0;
+    count.textContent = `${visible} of ${cards.length} ${cards.length === 1 ? 'entry' : 'entries'}`;
+  }
+
+  for (const button of tags) button.addEventListener('click', () => {
+    const tag = button.dataset.tag!;
+    if (!tag) selected.clear();
+    else if (selected.has(tag)) selected.delete(tag);
+    else selected.add(tag);
+    render();
+  });
+  query.addEventListener('input', () => render());
+  category.addEventListener('change', () => render());
+  sort.addEventListener('change', () => render());
+  document.querySelector('#research-reset')?.addEventListener('click', () => {
+    query.value = '';
+    category.value = '';
+    selected.clear();
+    render();
+    query.focus();
+  });
+  addEventListener('popstate', () => { readUrl(); render(false); });
+  readUrl();
+  render(false);
+  controls.hidden = false;
+</script>

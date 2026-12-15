@@ -1,0 +1,34 @@
+---
+import WorkspaceLayout from '../layouts/WorkspaceLayout.astro';
+import CodeBlockControls from '../components/CodeBlockControls.astro';
+import RoadmapWorkspace from '../features/roadmap/RoadmapWorkspace';
+import { publicMilestones, registry } from '../data/roadmap';
+import { milestoneEvidence } from '../lib/content';
+import { roadmapMarkdown } from '../lib/roadmap-content';
+import { layoutRoadmap, renderLayout } from '../features/roadmap/layouts.mjs';
+
+const visible = publicMilestones();
+const ids = new Set(visible.map(({ id }) => id));
+const relationships = registry.edges.filter(({ source, target }) => ids.has(source) && ids.has(target));
+for (const warning of registry.anchorWarnings) console.warn('Roadmap: ' + warning);
+const geometry = layoutRoadmap(visible, relationships, registry.skillTree);
+if (geometry.tree.movedOverrides.length) {
+  console.warn('Roadmap: overlapping Skill Tree overrides were moved for ' + geometry.tree.movedOverrides.join(', '));
+}
+const layouts = { tree: renderLayout(geometry.tree, relationships), timeline: renderLayout(geometry.timeline, relationships) };
+const evidence = await milestoneEvidence();
+const milestones = await Promise.all(visible.map(async (milestone) => {
+  const { id, legacyId, title, type, status, categories, timeline, skills, details, links, draft } = milestone;
+  return {
+    id, legacyId, title, type, status, categories, timeline: timeline && { ...timeline, anchors: undefined }, skills, links, draft,
+    html: await roadmapMarkdown(milestone),
+    detailsHref: details ? `/roadmap/details/${id}.json` : undefined,
+    evidence: evidence.get(id) ?? [],
+  };
+}));
+---
+<WorkspaceLayout title="Technical roadmap" trail="roadmap" description="Explore the competitions, training, work, and research behind Ryan Wong’s technical roadmap.">
+  <h1>Cybersecurity Journey</h1>
+  <RoadmapWorkspace {milestones} {layouts} {relationships} client:load />
+  <CodeBlockControls />
+</WorkspaceLayout>

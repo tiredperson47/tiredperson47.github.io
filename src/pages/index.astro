@@ -1,0 +1,69 @@
+---
+import { Image } from 'astro:assets';
+import persona from '../assets/branding/sleepy-bao.png';
+import { ArrowUpRight, FileText } from 'lucide-react';
+import WorkspaceLayout from '../layouts/WorkspaceLayout.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import RoadmapPreview from '../components/RoadmapPreview.astro';
+import { blogsPath, profile } from '../config/site.mjs';
+import { articleSummary, getArticles } from '../lib/content';
+
+const articles = await getArticles();
+const featured = articles.filter(({ data }) => data.featured);
+const selected = (featured.length ? featured : articles).slice(0, 2);
+const structuredData = {
+  '@context': 'https://schema.org', '@type': 'Person',
+  name: profile.name, url: new URL('/', Astro.site).href,
+  description: profile.intro, sameAs: profile.links.map(({ href }) => href),
+};
+---
+<WorkspaceLayout title={profile.name} trail="overview" description={profile.intro} structuredData={structuredData}>
+  <section class="hero hero-profile">
+    <div>
+      <p class="accent mono card-meta">{profile.specialty.toUpperCase()}</p>
+      <h1>{profile.name}</h1>
+      <p class="hero-intro">{profile.intro}</p>
+      <p class="muted mono card-meta">{profile.interests.join(' / ')}</p>
+      <div class="row actions">
+        <a class="button primary" href={blogsPath}>Browse blogs <ArrowUpRight size={17} aria-hidden="true" /></a>
+        <a class="button" href="/resume/"><FileText size={16} aria-hidden="true" /> View résumé</a>
+      </div>
+    </div>
+    <Image src={persona} width={184} densities={[1, 2]} format="webp" loading="eager"
+      class="persona" alt="Sleepy Bao at a nighttime workstation" />
+  </section>
+  {selected.length > 0 && <section aria-labelledby="featured-research">
+    <div class="section-heading row between">
+      <h2 id="featured-research">Featured research</h2>
+      <a class="accent" href={blogsPath}>All blogs <ArrowUpRight size={15} aria-hidden="true" /></a>
+    </div>
+    {selected.map((article) => <ArticleCard article={articleSummary(article)} />)}
+  </section>}
+  <section class="card" aria-labelledby="journey">
+    <div class="row between">
+      <h3 id="journey">My technical journey</h3>
+      <a class="accent" href="/roadmap/">Explore roadmap <ArrowUpRight size={15} aria-hidden="true" /></a>
+    </div>
+    <a href="/roadmap/" aria-label="Open interactive roadmap"><RoadmapPreview /></a>
+  </section>
+</WorkspaceLayout>
+
+<style>
+  .hero-profile {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(115px, 18vw, 184px);
+    align-items: center;
+    gap: clamp(20px, 4vw, 48px);
+  }
+
+  .persona {
+    display: block;
+    width: 100%;
+    border-radius: 50%;
+  }
+
+  @media (max-width: 620px) {
+    .hero-profile { grid-template-columns: 1fr; gap: 16px; }
+    .persona { grid-row: 1; width: 94px; }
+  }
+</style>

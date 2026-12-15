@@ -1,0 +1,78 @@
+# Existing directed paths. Earlier milestones point toward later milestones.
+# Use `progression` for actual sequence, 
+# `prerequisite` for a dependency, 
+# `related` for a two-way association, 
+# `planned-progression` for a proposed next step
+
+
+- source: start
+  target: swift
+  type: progression
+- source: start
+  target: ai-red-teamer-htb
+  type: progression
+- source: swift
+  target: ncae-cybergames
+  type: progression
+- source: swift
+  target: itc
+  type: progression
+
+
+- source: ncae-cybergames
+  target: ccdc
+  type: progression
+- source: itc
+  target: cptc
+  type: progression
+- source: cptc
+  target: crto
+  type: progression
+- source: cptc
+  target: zephyr-pro-labs
+  type: progression
+- source: cptc
+  target: dante-pro-labs
+  type: progression
+- source: dante-pro-labs
+  target: zephyr-pro-labs
+  type: related
+
+
+- source: crto
+  target: crtl
+  type: prerequisite
+- source: zephyr-pro-labs
+  target: crto
+  type: progression
+
+- source: crto
+  target: tiktok-usds-internship
+  type: progression
+- source: tiktok-usds-internship
+  target: yggdrasil-c2
+  type: progression
+- source: tiktok-usds-internship
+  target: cdp-abuse-research
+  type: progression
+
+- source: yggdrasil-c2
+  target: process-injection
+  type: progression
+- source: process-injection
+  target: shelf-loading
+  type: related
+
+- source: ai-red-teamer-htb
+  target: agent-breaker
+  type: progression
+- source: ai-red-teamer-htb
+  target: ml-phishing-classifier
+  type: progression
+
+- source: tiktok-usds-internship
+  target: penetration-test
+  type: progression
+- source: penetration-test
+  target: future-job
+  type: planned-progression

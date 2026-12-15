@@ -1,0 +1,19 @@
+---
+import { ArrowUpRight } from 'lucide-react';
+import { labelFor } from '../lib/labels.mjs';
+import { formatDate, tagUrl, type articleSummary } from '../lib/content';
+
+interface Props { article: ReturnType<typeof articleSummary>; }
+const { article } = Astro.props;
+---
+<article class="card article-card">
+  <div class="row between card-meta mono">
+    <span class="accent">{labelFor(article.category)}</span>
+    {article.publishedAt && <time datetime={article.publishedAt}>{formatDate(article.publishedAt)}</time>}
+  </div>
+  <h3><a href={article.href}>{article.title} <ArrowUpRight size={17} aria-hidden="true" /></a></h3>
+  <p class="muted">{article.description}</p>
+  <div class="row tags">
+    {article.tags.map((tag) => <a class="tag" href={tagUrl(tag)}>{labelFor(tag)}</a>)}
+  </div>
+</article>

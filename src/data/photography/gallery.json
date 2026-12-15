@@ -1,0 +1,276 @@
+[
+  {
+    "id": 1,
+    "title": "Aces",
+    "url": "/artifacts/1.jpeg",
+    "description": "This is a photo I took during the summer after my freshman year of high school.",
+    "camera": "iPhone 8",
+    "settings": "ISO 40, f/1.8, 1/24s",
+    "rating": 4,
+    "tags": [
+      "close-up",
+      "B&W",
+      "favorites"
+    ],
+    "width": 3024,
+    "height": 4032
+  },
+  {
+    "id": 2,
+    "title": "Book",
+    "url": "/artifacts/2.jpeg",
+    "camera": "iPhone 8",
+    "settings": "ISO 20, f/1.8, 1/1185s",
+    "rating": 4,
+    "tags": [
+      "close-up",
+      "B&W",
+      "favorites"
+    ],
+    "description": "This is a photo I took during the summer after my freshman year of high school.",
+    "width": 4032,
+    "height": 3024
+  },
+  {
+    "id": 3,
+    "title": "Icarus",
+    "url": "/artifacts/3.jpg",
+    "camera": "iPhone 8",
+    "settings": "ISO 20, f/1.8, 1/1600s",
+    "rating": 5,
+    "tags": [
+      "sunset",
+      "landscape",
+      "favorites"
+    ],
+    "description": "Took this photo in Hawaii and is my favorite photo.",
+    "width": 3561,
+    "height": 2958
+  },
+  {
+    "id": 4,
+    "title": "Workaday",
+    "url": "/artifacts/4.jpg",
+    "camera": "iPhone 13 Pro",
+    "settings": "ISO 32, f/2.8, 1/310s",
+    "rating": 4,
+    "tags": [
+      "sunset",
+      "street"
+    ],
+    "description": "I really liked the colors from the sky and leaves. The cars were a nice secondary subject.",
+    "width": 3498,
+    "height": 2580
+  },
+  {
+    "id": 5,
+    "title": "A Peace of War",
+    "url": "/artifacts/5.jpg",
+    "camera": "N/A",
+    "settings": "N/A",
+    "rating": 3,
+    "tags": [
+      "photoshop",
+      "rule-of-thirds",
+      "favorites"
+    ],
+    "description": "I made this in SnapSeed mobile. I thought it was cool to show peace made through war.",
+    "width": 910,
+    "height": 607
+  },
+  {
+    "id": 6,
+    "title": "Garden",
+    "url": "/artifacts/6.jpg",
+    "camera": "iPhone 13 Pro",
+    "settings": "ISO 32, f/1.5, 1/130s",
+    "rating": 4,
+    "tags": [
+      "nature", "landscape"
+    ],
+    "description": "Took this in Japan. I thought it had a nice natural composition.",
+    "width": 3984,
+    "height": 2988
+  },
+  {
+    "id": 7,
+    "title": "Casual Rich",
+    "url": "/artifacts/7.JPG",
+    "camera": "iPhone 5",
+    "settings": "ISO 250, f/2.4, 1/20s",
+    "rating": 3,
+    "tags": [
+      "street",
+      "night"
+    ],
+    "description": "This might've been someone's prom limo, but I thought it was funny to see a limo at an In-n-Out.",
+    "width": 3187,
+    "height": 2390
+  },
+  {
+    "id": 8,
+    "title": "Blazing Sky",
+    "url": "/artifacts/8.jpeg",
+    "camera": "iPhone 8",
+    "settings": "ISO 32, f/1.8, 1/100s",
+    "rating": 3,
+    "tags": [
+      "sunset",
+      "street"
+    ],
+    "description": "I belive this was in Italy. Cool sky.",
+    "width": 3644,
+    "height": 3018
+  },
+  {
+    "id": 9,
+    "title": "World of Reflection",
+    "url": "/artifacts/9.jpg",
+    "camera": "iPhone 13 Pro",
+    "settings": "ISO 50, f/1.5, 1/310s",
+    "rating": 3,
+    "tags": [
+      "nature",
+      "landscape"
+    ],
+    "description": "This was in Canada. I really liked the reflection from the water.",
+    "width": 3963,
+    "height": 2972
+  },
+  {
+    "id": 10,
+    "title": "Banff",
+    "url": "/artifacts/10.jpg",
+    "camera": "iPhone 13 Pro",
+    "settings": "ISO 50, f/1.5, 1/5300s",
+    "rating": 4,
+    "tags": [
+      "nature",
+      "landscape"
+    ],
+    "description": "Banff",
+    "width": 4011,
+    "height": 2681
+  },
+  {
+    "id": 11,
+    "title": "Survival of the Weakest",
+    "url": "/artifacts/11.jpg",
+    "camera": "iPhone 13 Pro",
+    "settings": "ISO 32, f/2.8, 1/190s",
+    "rating": 2,
+    "tags": [
+      "nature",
+      "animal"
+    ],
+    "description": "I like how the squirrels are positioned. Like they're watching each others' backs.",
+    "width": 1872,
+    "height": 1982
+  },
+  {
+    "id": 12,
+    "title": "Fortnight Lily",
+    "url": "/artifacts/12.jpeg",
+    "camera": "iPhone 8",
+    "settings": "ISO 20, f/1.8, 1/6098s",
+    "rating": 4,
+    "tags": [
+      "close-up",
+      "rule-of-thirds",
+      "nature"
+    ],
+    "description": "Took this for my photography class in highschool. I put the flower in front of the sun, but I got an unexpectedly cool background.",
+    "width": 2050,
+    "height": 1719
+  },
+  {
+    "id": 13,
+    "title": "Cold Night",
+    "url": "/artifacts/13.jpg",
+    "camera": "iPhone 13 Pro",
+    "settings": "ISO 640, f/1.5, 1/35s",
+    "rating": 2,
+    "tags": [
+      "snow",
+      "street",
+      "rule-of-thirds"
+    ],
+    "description": "One of the few times I've been to New York and it happened to snow that day.",
+    "width": 3002,
+    "height": 4002
+  },
+  {
+    "id": 14,
+    "title": "Unrendered",
+    "url": "/artifacts/14.jpg",
+    "camera": "iPhone 13 Pro",
+    "settings": "ISO 160, f/1.5, 1/60s",
+    "rating": 3,
+    "tags": [
+      "night",
+      "street"
+    ],
+    "description": "I really like how you can't see the end of the buildings. It's like the world just suddenly stops loading.",
+    "width": 4032,
+    "height": 3024
+  },
+    {
+    "id": 15,
+    "title": "FatChoi",
+    "url": "/artifacts/Faat3coi4.png",
+    "camera": "Nikon D3400",
+    "settings": "ISO 100, f/1.8, 1/4s",
+    "rating": 3,
+    "tags": [
+      "neon",
+      "shutter drag"
+    ],
+    "description": "I was experimenting with shutter drag. The background is actually just an image on my laptop.",
+    "width": 2147,
+    "height": 1859
+  },
+    {
+    "id": 16,
+    "title": "Golem",
+    "url": "/artifacts/Golem.png",
+    "camera": "Nikon D3400",
+    "settings": "ISO 100, f/1.8, 1/4s",
+    "rating": 3,
+    "tags": [
+      "neon",
+      "shutter drag"
+    ],
+    "description": "This is another image I was experimenting with shutter drag. I like how the light is like a waterfall.",
+    "width": 2443,
+    "height": 2102
+  },
+    {
+    "id": 17,
+    "title": "Mono",
+    "url": "/artifacts/Mono.png",
+    "camera": "Nikon D3400",
+    "settings": "ISO 800, f/1.8, 1/100s",
+    "rating": 4,
+    "tags": [
+      "night",
+      "street"
+    ],
+    "description": "It kind of gives black and white matrix vibes.",
+    "width": 2069,
+    "height": 2626
+  },
+    {
+    "id": 18,
+    "title": "Apple Pie",
+    "url": "/artifacts/Pie.jpg",
+    "camera": "Nikon D3400",
+    "settings": "ISO 400, f/1.8, 1/80s",
+    "rating": 4,
+    "tags": [
+      "food"
+    ],
+    "description": "Yes I made this pie. It was delicious lol.",
+    "width": 3008,
+    "height": 2008
+  }
+]

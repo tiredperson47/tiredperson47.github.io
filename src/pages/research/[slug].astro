@@ -1,0 +1,13 @@
+---
+import LegacyRedirect from '../../layouts/LegacyRedirect.astro';
+import { blogUrl, getArticles } from '../../lib/content';
+
+export async function getStaticPaths() {
+  return (await getArticles()).map(({ slug, data }) => ({
+    params: { slug },
+    props: { destination: blogUrl(slug), title: data.title },
+  }));
+}
+const { destination, title } = Astro.props;
+---
+<LegacyRedirect {destination} {title} />

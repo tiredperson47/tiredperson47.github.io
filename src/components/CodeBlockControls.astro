@@ -1,0 +1,53 @@
+---
+import { Copy } from 'lucide-react';
+---
+<template id="code-copy-template">
+  <style is:inline>
+    :host { display: flex; flex-direction: row-reverse; align-items: center; gap: 4px; }
+    button {
+      display: grid; place-items: center; width: 34px; min-height: 32px; padding: 0;
+      border: 1px solid var(--line); border-radius: 7px; background: var(--surface);
+      color: var(--text); cursor: pointer;
+    }
+    button:hover { border-color: var(--accent); color: var(--accent); }
+    button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    [role="status"]:not(:empty) {
+      padding: 3px 7px; border: 1px solid var(--line); border-radius: 5px;
+      background: var(--surface); color: var(--text); font: .75rem/1.45 var(--sans);
+    }
+  </style>
+  <button type="button" aria-label="Copy code" title="Copy code">
+    <Copy size={15} aria-hidden="true" />
+  </button>
+  <span role="status"></span>
+</template>
+
+<script>
+  const template = document.querySelector<HTMLTemplateElement>('#code-copy-template');
+  if (template && !customElements.get('code-copy')) {
+    customElements.define('code-copy', class extends HTMLElement {
+      connectedCallback() {
+        if (this.shadowRoot) return;
+        const controls = template.content.cloneNode(true) as DocumentFragment;
+        const button = controls.querySelector('button')!;
+        const feedback = controls.querySelector<HTMLElement>('[role="status"]')!;
+        let reset: number | undefined;
+
+        button.addEventListener('click', async () => {
+          const code = this.closest('.code-block')?.querySelector('pre > code');
+          if (!code) return;
+          window.clearTimeout(reset);
+          try {
+            await navigator.clipboard.writeText(code.textContent ?? '');
+            feedback.textContent = 'Copied';
+          } catch {
+            feedback.textContent = 'Copy failed';
+          }
+          reset = window.setTimeout(() => { feedback.textContent = ''; }, 2500);
+        });
+
+        this.attachShadow({ mode: 'open' }).append(controls);
+      }
+    });
+  }
+</script>

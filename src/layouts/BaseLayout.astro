@@ -1,0 +1,58 @@
+---
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-500.css';
+import '@fontsource/inter/latin-600.css';
+import '@fontsource/inter/latin-700.css';
+import '@fontsource/jetbrains-mono/latin-400.css';
+import '../styles/global.css';
+import '../styles/features.css';
+import { getBrandIcon } from '../lib/brand';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  canonicalPath?: string;
+  structuredData?: Record<string, unknown>;
+}
+const {
+  title, description, image, type = 'website', noindex = false, structuredData,
+  canonicalPath = Astro.url.pathname,
+} = Astro.props;
+const icon = await getBrandIcon();
+const canonical = new URL(canonicalPath, Astro.site);
+const socialImage = image ? new URL(image, canonical) : undefined;
+const pageTitle = title === 'Ryan Wong' ? 'Ryan Wong | TiredPerson' : `${title} | TiredPerson`;
+const json = structuredData && JSON.stringify(structuredData).replaceAll('<', '\\u003c');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0d1117" />
+    <title>{pageTitle}</title>
+    {description && <meta name="description" content={description} />}
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" sizes="64x64" href={icon.src} />
+    <link rel="alternate" href="/rss.xml" type="application/rss+xml" title="TiredPerson research" />
+    <meta property="og:site_name" content="TiredPerson" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:url" content={canonical} />
+    {description && <meta property="og:description" content={description} />}
+    {socialImage && <meta property="og:image" content={socialImage} />}
+    <meta name="twitter:card" content={socialImage ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={pageTitle} />
+    {description && <meta name="twitter:description" content={description} />}
+    {socialImage && <meta name="twitter:image" content={socialImage} />}
+    {json && <script type="application/ld+json" set:html={json} />}
+    <slot name="head" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,341 @@
+# Roadmap milestones. Dates represent the evidence identified in timeline.note.
+# Categoties: competitions, offensive-security, research, ai-security, malware-development, employment, certifications, training, projects, leadership, defensive security, labs, other
+
+- id: start
+  legacyId: "1"
+  title: "Start"
+  type: milestone
+  status: completed
+  timeline:
+    quarter: 2023-Q1
+  categories: []
+  description: |-
+    This node represents the beginning of any cybersecurity path (i.e. Starting to learn AI Red Teaming, or starting to learn penetration testing).
+  skills:
+    - "Started Learning a Field"
+
+- id: swift
+  legacyId: "11"
+  title: "SWIFT"
+  type: organization
+  status: completed
+  categories: ["leadership", "competitions"]
+  timeline:
+    start: 2023-Q3
+    end: 2026-Q1
+    anchors:
+      - to: ncae-cybergames
+        at: 2023-Q4
+      - to: itc
+        at: 2024-Q1
+      
+  description: |-
+    SWIFT (Students With an Interest in the Future of Technology) is the cybersecurity club at Cal Poly Pomona. In my third year, became the Director of Competitions and created fun environments for members to compete and learn cybersecurity skills.
+  skills:
+    - "Recreated known vulnerabilities"
+    - "Hosted CCDC/CPTC bootcamps"
+    - "Directed club competitions"
+    - "Hosted RvB competitions for college teams from across the nation"
+
+- id: ncae-cybergames
+  legacyId: "2"
+  title: "NCAE Cybergames"
+  type: competition
+  status: completed
+  categories: ["competitions", "defensive-security"]
+  timeline:
+    start: 2023-Q4
+    end: 2024-Q1
+    anchors:
+      - to: ccdc
+        at: end
+  description: |-
+    NCAE cybergames is a beginner level collegiate competition that focuses on blue team/incident response and CTF skills.
+  skills:
+    - "Second place nationals"
+    - "Linux incident response skills"
+    - "Linux forensics analysis"
+    - "Set up simple services"
+
+- id: dante-pro-labs
+  legacyId: "4"
+  title: "Dante Pro Labs"
+  type: certification
+  status: completed
+  categories: ["offensive-security", "training"]
+  timeline:
+    quarter: 2024-Q4
+  description: |-
+    A CPE certification from Hack the Box that is tailored for intermediate penetration testers. It is commonly used as a preparation for the OSCP exam.
+  skills:
+    - "Network tunneling with socks proxies"
+    - "Active Directory exploitation"
+    - "Web application exploitation"
+
+- id: zephyr-pro-labs
+  legacyId: "5"
+  title: "Zephyr Pro Labs"
+  type: certification
+  status: completed
+  categories: ["offensive-security", "training"]
+  timeline:
+    quarter: 2024-Q4
+  description: |-
+    A CPE certification from Hack the Box that is tailored for intermediate penetration testers. It dives deep into Active Directory exploitation, and various post-exploitation and lateral movement techniques. It is comparable to GOAD and great practice for CRTO
+  skills:
+    - "Domain jumping"
+    - "Lateral movement techniques"
+    - "Active Directory exploitation"
+    - "Post-exploitation techniques"
+    - "AV Evasion"
+
+- id: itc
+  legacyId: "6"
+  title: "ITC"
+  type: competition
+  status: completed
+  categories: ["competitions", "offensive-security"]
+  timeline:
+    quarter: 2024-Q1
+  description: |-
+    The Information Technology Competition (ITC) is a penetration testing competition similar to CPTC. You are placed in a mock environment and are contracted to perform a vulnerability assessment on the company environment. At the end, you have to submit a professional report of your findings as well as a presentation to the company executives.
+  skills:
+    - "Two time first place"
+    - "Business communication"
+    - "Offensive security skills"
+    - "Report Writing"
+
+- id: cptc
+  legacyId: "7"
+  title: "CPTC"
+  type: competition
+  status: completed
+  categories: ["competitions", "offensive-security"]
+  timeline:
+    start: 2024-Q3
+    end: 2026-Q1
+    anchors:
+      - to: crto
+        at: 2025-Q1  
+  description: |-
+    Collegiate Penetration Testing Competition (CPTC) is a national level red team competition where collegiate teams compete against each other to perform a penetration test on a mock company environment. It heavily emphasizes business communication and report writing, while also introducing vulnerabilities and tech stacks professionals have seen in the wild.
+  skills:
+    - "Real world expectations"
+    - "Business communication"
+    - "Advanced penetration testing techniques"
+    - "Linux Lead (2024-2025)"
+    - "Windows Lead (2025-2026)"
+
+- id: ccdc
+  legacyId: "8"
+  title: "CCDC"
+  type: competition
+  status: completed
+  categories: ["competitions", "defensive-security"]
+  timeline:
+    start: 2024-Q3
+    end: 2025-Q1
+    note: "Earliest year documented by the listed 2024–2025 Business Lead role."
+  description: |-
+    The Collegiate Cyber Defense Competition (CCDC) is a national level blue team competition where collegiate teams compete against each other to defend a mock company environment from red team attacks. It focuses on network defense, incident response, and system hardening skills, with a large emphasis on business communication.
+  skills:
+    - "Incident response skills"
+    - "Network defense skills"
+    - "Linux system hardening skills"
+    - "Business Lead (2024-2025)"
+
+- id: crto
+  legacyId: "9"
+  title: "CRTO"
+  type: certification
+  status: completed
+  categories: ["offensive-security", "training", "certifications"]
+  timeline: 
+    quarter: 2025-Q1
+  description: |-
+    The Certified Red Team Operator (CRTO) certification from Zero Point Security focuses on adversary simulation and red teaming techniques in Active Directory environments. It covers topics such as initial access, lateral movement, privilege escalation, and persistence within Windows networks. However, it emphasizes C2 utiization, stealth, evasion, and obfuscation techniques to avoid detection.
+  skills:
+    - "Malware obfuscation"
+    - "C2 utilization"
+    - "Advanced Active Directory exploitation"
+    - "Stealth and evasion techniques"
+    - "OPSEC best practices"
+
+- id: crtl
+  legacyId: "10"
+  title: "CRTL"
+  type: certification
+  status: completed
+  categories: ["offensive-security", "training", "certifications"]
+  timeline:
+    quarter: 2026-Q2
+  description: |-
+    Certified Red Team Leader (CRTL) certification focuses on advanced red teaming and OPSEC techniques. It builds upon the foundational skills learned in the CRTO certification and dives deeper into topics such as how EDR detection works, advanced evasion techniques, and different techniques to maintain persistence without being seen.
+  skills:
+    - "API Call Hooking Understanding"
+    - "Advanced OPSEC Techniques"
+    - "Advanced Evasion Techniques"
+    - "Advanced Malware Understanding"
+
+- id: tiktok-usds-internship
+  legacyId: "12"
+  title: "TikTok USDS Internship"
+  type: employment
+  status: completed
+  categories: ["offensive-security", "research", "employment", "malware-development", "leadership"]
+  timeline:
+    start: 2025-Q2
+    end: 2025-Q4
+    anchors:
+      - to: yggdrasil-c2
+        at: 2025-Q3
+      - to: cdp-abuse-research
+        at: 2025-Q3
+      - to: penetration-test
+        at: end
+  description: "Worked as an Adversary Simulation Intern at TikTok USDS where I did R&D, internal purple team engagements, and assisted with active red team operations to improve CSOC detection capabilities. \n\nAdditionally, I independently designed and implemented SAML SSO for an internal phishing simulation platform, where I partnered with the IAM team lead to implement secure authentication. The phishing simulation platform was then rolled out to the rest of world company."
+  skills:
+    - "OPSEC"
+    - "Malware Development"
+    - "Purple Team Engagements"
+    - "Phishing"
+    - "Internal MacOS Application Exploitation"
+    - "SAML SSO"
+
+- id: yggdrasil-c2
+  legacyId: "13"
+  title: "Yggdrasil C2"
+  type: project
+  status: completed
+  categories: ["offensive-security", "research", "malware-development", "projects"]
+  timeline:
+    start: 2025-Q3
+    end: 2026-Q2
+    anchors:
+      - to: process-injection
+        at: 2026-Q1
+  description: |-
+    Yggdrasil C2 is a self made command and control framework that uses Golang for performance. The beacon uses the io_uring library for Linux AV/EDR evasion. Yggdrasil C2 also contains some of the obfuscation techniques that I developed while learning about malware development. This includes SHELF loading and process injection. The GitHub repository for Yggdrasil C2 can be found [here](https://github.com/tiredperson47/Yggdrasil-C2).
+  skills:
+    - "Malware Development"
+    - "C2 Framework Design"
+    - "Linux AV/EDR Evasion Techniques"
+    - "Golang"
+    - "C Programming"
+    - "Python"
+
+- id: shelf-loading
+  legacyId: "15"
+  title: "SHELF Loading"
+  type: project
+  status: in-progress
+  categories: ["offensive-security", "research", "malware-development", "projects"]
+  timeline:
+    start: 2026-Q1
+    end: 2026-Q4
+  description: |-
+    Developed SHELF Loading PoC, which is the Linux equivalent of Windows reflective DLL loading. By manually injecting shellcode of an ELF loader, attackers can avoid use of the execve family and load payloads directly into memory, providing a stealthy method for executing malicious code without touching the disk. The repository for SHELF Loading can be found [here](https://github.com/tiredperson47/Obfuscation/tree/main/shelf).
+  skills:
+    - "Linux Internals Understanding"
+    - "ELF Format Understanding"
+    - "C Programming"
+    - "AV/EDR Evasion Techniques"
+    - "Assembly Language Comprehension"
+
+- id: ai-red-teamer-htb
+  legacyId: "16"
+  title: "AI Red Teamer (HTB)"
+  type: certification
+  status: in-progress
+  categories: ["ai-security", "training"]
+  timeline:
+    quarter: 2026-Q4
+  description: |-
+    This course by Hack The Box teaches the basics of AI red teaming, the different types of attackes, defenes, evasion techniques, and more. It is a great course to learn the fundamentals of AI red teaming and how they could be applied in real world scenarios.
+  skills:
+    - "AI Red Teaming Fundamentals"
+    - "Prompt Engineering"
+    - "Evasion Techniques"
+    - "AI Mitigation Techniques"
+
+- id: agent-breaker
+  legacyId: "17"
+  title: "Agent Breaker"
+  type: lab
+  status: in-progress
+  categories: ["ai-security", "labs"]
+  timeline:
+    quarter: 2026-Q4
+  description: |-
+    Lakera designed these AI labs to mimic real AI systems that their team has seen and hacked in the wild. As you progress through each level in a lab, the AI adds more defensive layers which forces you to think outside the box. These labs give practical hands on experience in AI red teaming and is like the equivalent of Hack The Box.
+  skills:
+    - "Practical AI Red Teaming Skills"
+    - "Advanced Prompt Engineering"
+    - "AI Defense Evasion Techniques"
+    - "AI System Attack Vectors"
+
+- id: ml-phishing-classifier
+  legacyId: "18"
+  title: "ML Phishing Classifier"
+  type: project
+  status: completed
+  categories: ["ai-security", "research", "projects"]
+  timeline:
+    quarter: 2026-Q4
+  description: |-
+    This was a final project that I did for one of my classes. I built a simple ML model that classifies emails as phishing or not phishing. It used a Kaggle dataset, and after training, it resulted in 96% precision and 92% recall. The main thing I learned from this project was understanding how an ML model works. This especially ties into AI red teaming because it is important to understand how an AI model works in order to effectively attack it.
+  skills:
+    - "ML Developement"
+    - "Security Research"
+    - "Understanding AI Models"
+
+- id: process-injection
+  title: Process Injection
+  type: project
+  status: completed
+  timeline:
+    quarter: 2026-Q1
+  categories: ["offensive-security", "research", "malware-development"]
+  description: 'Process injection is a technique used by attackers to inject malicious code into the address space of another process. This allows the attacker to execute code in the context of another process, which can be used to evade detection and bypass security controls. I also implemented this technique into my Yggdrasil C2 framework. My own implementation can be found [here](https://github.com/tiredperson47/Obfuscation/tree/main/process_injection).'
+  skills:
+    - "Linux Internals Understanding"
+    - "C Programming"
+    - "Assembly Language Comprehension"
+
+- id: penetration-test
+  title: Penetration Test
+  type: employment
+  categories: ["offensive-security", "employment"]
+  description: 'I was contracted by Cal Poly Pomona to perform a penetration test on their private cloud systems. The goal of the penetration test was to identify vulnerabilities and provide recommendations for remediation. The penetration test was conducted over the course of 2 months, and the final report was delivered to the university. The penetration test resulted in 2 critical, 1 medium, 3 low, and 2 informational findings.'
+  timeline:
+    quarter: 2026-Q1
+  status: completed
+  skills:
+    - "Penetration Testing"
+    - "Vulnerability Assessment"
+    - "Report Writing"
+    - "Business Communication"
+
+- id: future-job
+  title: Future Job
+  type: employment
+  status: planned
+  timeline:
+    quarter: 2027-Q2
+  categories: []
+  description: 'Once I graduate from college, I plan to continue my career in offensive security and AI red teaming. I plan to work at a company that focuses on adversary simulation and red teaming, where I can continue to learn and grow as a security professional. This is also my application to any companies looking for a junior haha.'
+
+- id: cdp-abuse-research
+  title: CDP/VSCode Abuse Research
+  type: research
+  status: completed
+  timeline:
+    start: 2025-Q3
+    end: 2025-Q4
+  categories: ["offensive-security", "research"]
+  description: "During my time at TikTok USDS, I assisted the team in researching and developing techniques to abuse the Chromium DevTools Protocol (CDP) and Visual Studio Code (VSCode) for offensive security purposes. This research involved identifying attack vectors, malware persistence, user impersonation, and documenting the findings for internal use. Over the course of my research, I discovered 13 validated abuse cases for CDP and VSCode. \n\nThe reseach was presented by the team at the InsomniHack Security Conference. A recording of the presentation can be found [here](https://youtu.be/hTvbQw4Ab3U)."
+  skills:
+    - "Application Security Research"
+    - "Offensive Security Skills"
+    - "Understanding of CDP Abuse Techniques"
+    - "Understanding of VSCode Abuse Techniques"

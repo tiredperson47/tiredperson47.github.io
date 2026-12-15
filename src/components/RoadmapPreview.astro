@@ -1,0 +1,33 @@
+---
+import { publicMilestones, registry } from '../data/roadmap';
+
+const plotted = publicMilestones().flatMap(({ id, status }) => {
+  const position = registry.skillTree[id];
+  return position ? [{ id, status, ...position }] : [];
+});
+const byId = new Map(plotted.map((point) => [point.id, point]));
+const x = plotted.length ? Math.min(...plotted.map((point) => point.x - 55)) : 0;
+const y = plotted.length ? Math.min(...plotted.map((point) => point.y - 55)) : 0;
+const width = Math.max(300, ...plotted.map((point) => point.x - x + 55));
+const height = Math.max(180, ...plotted.map((point) => point.y - y + 55));
+---
+<div class="roadmap-preview">
+  <svg viewBox={`${x} ${y} ${width} ${height}`} role="img" aria-label="Technical roadmap preview">
+    {registry.edges.flatMap(({ source, target }) => {
+      const a = byId.get(source), b = byId.get(target);
+      if (!a || !b) return [];
+      const mid = (a.x + b.x) / 2;
+      return <path d={`M ${a.x} ${a.y} C ${mid} ${a.y} ${mid} ${b.y} ${b.x} ${b.y}`} fill="none" stroke="#51646c" stroke-width="3" />;
+    })}
+    {plotted.map(({ x, y, status }) => <rect x={x - 10} y={y - 10} width="20" height="20" rx="4" data-status={status} />)}
+  </svg>
+</div>
+
+<style>
+  .roadmap-preview { margin: 14px 0; background: var(--field); border: 1px solid var(--line); border-radius: var(--radius); }
+  svg { display: block; width: 100%; max-height: 206px; }
+  rect { fill: var(--surface); stroke-width: 3; stroke: var(--muted); }
+  rect[data-status="completed"] { stroke: #73db9b; }
+  rect[data-status="in-progress"] { stroke: #90bbff; }
+  rect[data-status="planned"] { stroke: #f2cc60; }
+</style>

@@ -1,0 +1,13 @@
+---
+import LegacyRedirect from '../layouts/LegacyRedirect.astro';
+import { legacySections, navigation } from '../config/site.mjs';
+
+export function getStaticPaths() {
+  return Object.entries(legacySections).map(([legacy, destination]) => ({
+    params: { legacy },
+    props: { destination, title: navigation.find(({ href }) => href === destination)?.label ?? 'Overview' },
+  }));
+}
+const { destination, title } = Astro.props;
+---
+<LegacyRedirect {destination} {title} />

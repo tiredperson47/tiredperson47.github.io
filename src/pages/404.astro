@@ -1,0 +1,12 @@
+---
+import WorkspaceLayout from '../layouts/WorkspaceLayout.astro';
+import { blogsPath } from '../config/site.mjs';
+---
+<WorkspaceLayout title="Page not found" canonicalPath="/404.html" noindex>
+  <h1>Page not found</h1>
+  <p class="muted">The address may have changed.</p>
+  <div class="row">
+    <a class="button primary" href={blogsPath}>Browse blogs</a>
+    <a class="button" href="/">Return home</a>
+  </div>
+</WorkspaceLayout>

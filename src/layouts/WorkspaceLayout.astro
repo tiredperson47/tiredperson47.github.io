@@ -1,0 +1,98 @@
+---
+import { Aperture, ArrowUpRight, BookOpen, Command, House, Mail, Menu, Network, Search, SquareUser, Terminal } from 'lucide-react';
+import BaseLayout from './BaseLayout.astro';
+import { getBrandIcon } from '../lib/brand';
+import WorkspaceTools from '../features/workspace/WorkspaceTools';
+import { articleSummary, getArticles } from '../lib/content';
+import { blogsPath, legacySections, navigation, profile } from '../config/site.mjs';
+
+type Props = Parameters<typeof BaseLayout>[0] & { trail?: string };
+const { trail, ...meta } = Astro.props;
+const icon = await getBrandIcon();
+const active = Astro.url.pathname.split('/').filter(Boolean)[0] ?? '';
+const icons = {
+  home: House, research: BookOpen, roadmap: Network,
+  photography: Aperture, resume: SquareUser, contact: Mail,
+};
+const articles = (await getArticles()).map(articleSummary);
+const legacy = Object.fromEntries([
+  ['/blogs', blogsPath],
+  ...Object.entries(legacySections).map(([key, value]) => [`/${key}`, value]),
+  ...articles.map((a) => [`/research/${a.slug}`, a.href]),
+  ...articles.filter((a) => a.legacyId !== undefined).map((a) => [`/blogs/${a.legacyId}`, a.href]),
+]);
+---
+<BaseLayout {...meta}>
+  <Fragment slot="head">
+    {active === '' && (
+      <script define:vars={{ legacy }}>
+        if (location.hash.startsWith('#/')) {
+          const old = new URL(location.hash.slice(1), location.origin);
+          const path = old.pathname.replace(/\/$/, '');
+          if (Object.hasOwn(legacy, path)) location.replace(legacy[path] + (old.search || location.search) + old.hash);
+        }
+      </script>
+    )}
+  </Fragment>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="row">
+      <button type="button" class="mobile-button icon-button" data-menu-toggle aria-controls="workspace-nav" aria-expanded="false" aria-label="Toggle navigation"><Menu size={19} /></button>
+      <a href="/" class="brand">
+        <img class="brand-icon" src={icon.src} width="32" height="32" alt="" />
+        <span>TiredPerson</span>
+      </a>
+    </div>
+    <div class="row tools">
+      <button type="button" class="button search-trigger" data-open-tool="palette">
+        <Search size={16} aria-hidden="true" /> Search <kbd><Command size={11} aria-hidden="true" /> K</kbd>
+      </button>
+      <button type="button" class="icon-button" data-open-tool="terminal" aria-controls="site-terminal" aria-expanded="false" aria-label="Toggle terminal" title="Toggle terminal"><Terminal size={19} /></button>
+    </div>
+  </header>
+  <div class="workspace">
+    <aside class="sidebar" id="workspace-nav">
+      <nav aria-label="Workspace">
+        <p class="nav-label">Workspace</p>
+        {navigation.map(({ href, label, icon }) => {
+          const Icon = icons[icon];
+          const selected = href.split('/')[1] === active;
+          return <a href={href} class:list={['nav-item', { selected }]} aria-current={Astro.url.pathname === href ? 'page' : undefined}>
+            <Icon size={17} aria-hidden="true" /> {label}
+          </a>;
+        })}
+        <hr />
+        <p class="nav-label">Optional tools</p>
+        <button type="button" class="nav-item" data-open-tool="terminal" aria-controls="site-terminal" aria-expanded="false"><Terminal size={17} aria-hidden="true" /> Console</button>
+        <button type="button" class="nav-item" data-open-tool="palette"><Search size={17} aria-hidden="true" /> Quick search</button>
+      </nav>
+    </aside>
+    <main id="main" class="main-content" tabindex="-1">
+      {trail && <p class="crumb mono">~ / {trail}</p>}
+      <slot />
+      <footer class="footer row between">
+        <span>TiredPerson · {profile.name}</span>
+        <div class="row">
+          {profile.links.slice(0, 2).map(({ label, href }) => <a href={href}>{label} <ArrowUpRight size={13} aria-hidden="true" /></a>)}
+        </div>
+      </footer>
+    </main>
+  </div>
+  <WorkspaceTools client:load articles={articles} />
+</BaseLayout>
+
+<script>
+  const trigger = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const sidebar = document.getElementById('workspace-nav');
+  trigger?.addEventListener('click', () => {
+    const open = sidebar?.classList.toggle('mobile-open') ?? false;
+    trigger.setAttribute('aria-expanded', String(open));
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && sidebar?.classList.contains('mobile-open')) {
+      sidebar.classList.remove('mobile-open');
+      trigger?.setAttribute('aria-expanded', 'false');
+      trigger?.focus();
+    }
+  });
+</script>

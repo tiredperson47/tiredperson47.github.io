@@ -1,0 +1,121 @@
+---
+import { render } from 'astro:content';
+import { ArrowLeft, ArrowUp, ArrowUpRight, BookOpen } from 'lucide-react';
+import WorkspaceLayout from '../../layouts/WorkspaceLayout.astro';
+import LegacyRedirect from '../../layouts/LegacyRedirect.astro';
+import { blogsPath } from '../../config/site.mjs';
+import ArticleCard from '../../components/ArticleCard.astro';
+import CodeBlockControls from '../../components/CodeBlockControls.astro';
+import { milestoneUrl } from '../../data/roadmap';
+import { articleSummary, formatDate, getArticles, readingMinutes, relatedArticles, linkedMilestones, blogUrl, tagUrl } from '../../lib/content';
+import { labelFor } from '../../lib/labels.mjs';
+
+export async function getStaticPaths() {
+  const articles = await getArticles();
+  const paths = new Set(articles.map(({ slug }) => slug));
+  return articles.flatMap((article) => {
+    const canonical = { params: { slug: article.slug }, props: { article, legacy: false } };
+    const legacyId = article.data.legacyId;
+    if (legacyId === undefined || paths.has(String(legacyId))) return [canonical];
+    return [canonical, { params: { slug: String(legacyId) }, props: { article, legacy: true } }];
+  });
+}
+const { article, legacy } = Astro.props;
+const { slug, data, body } = article;
+const { Content, headings } = await render(article);
+const toc = headings.filter(({ depth }) => depth <= 3);
+const minDepth = Math.min(...toc.map(({ depth }) => depth));
+const path = blogUrl(slug);
+const related = relatedArticles(article, await getArticles());
+const linkedNodes = linkedMilestones(slug, data.roadmapNodes);
+const image = data.socialImage?.src ?? data.coverImage?.src;
+const structuredData = {
+  '@context': 'https://schema.org', '@type': 'Article',
+  headline: data.title, description: data.description,
+  author: { '@type': 'Person', name: data.author, url: new URL('/', Astro.site).href },
+  datePublished: data.publishedAt, dateModified: data.updatedAt ?? data.publishedAt,
+  mainEntityOfPage: new URL(path, Astro.site).href, keywords: data.tags.map(labelFor),
+  image: image && new URL(image, Astro.site).href,
+};
+---
+{legacy ? <LegacyRedirect destination={path} title={data.title} /> : (
+<WorkspaceLayout title={data.seoTitle ?? data.title} trail={`blogs / ${slug}`}
+  description={data.seoDescription ?? data.description} image={image} type="article"
+  noindex={data.draft} structuredData={structuredData}>
+  <div class="row between reader-actions">
+    <a href={blogsPath} class="accent row"><ArrowLeft size={16} aria-hidden="true" /> Blogs</a>
+    <button type="button" id="reading-mode" aria-pressed="false" hidden><BookOpen size={15} aria-hidden="true" /> Reading mode</button>
+  </div>
+  <h1>{data.title}</h1>
+  {data.description && <p class="muted article-dek">{data.description}</p>}
+  <div class="row tags">{data.tags.map((tag) => <a class="tag" href={tagUrl(tag)}>{labelFor(tag)}</a>)}</div>
+  <div class="row article-meta mono card-meta">
+    <span>{data.author}</span>
+    {data.publishedAt && <time datetime={data.publishedAt}>{formatDate(data.publishedAt)}</time>}
+    {data.updatedAt && <span>Updated <time datetime={data.updatedAt}>{formatDate(data.updatedAt)}</time></span>}
+    <span>{readingMinutes(body)} min read</span>
+    <span>{labelFor(data.category)}</span>
+    {data.difficulty && <span>{labelFor(data.difficulty)}</span>}
+    {data.draft && <span class="accent">Draft</span>}
+  </div>
+  <div class:list={['reader', { 'reader-no-toc': toc.length === 0 && linkedNodes.length === 0 }]}>
+    <article class="article" id="article-body">
+      {data.coverImage && <img src={data.coverImage.src} width={data.coverImage.width} height={data.coverImage.height} alt="" />}
+      {data.prerequisites.length > 0 && (
+        <section class="card" aria-label="Prerequisites">
+          <strong>Prerequisites</strong>
+          <ul>{data.prerequisites.map((item) => <li>{item}</li>)}</ul>
+        </section>
+      )}
+      <Content />
+      <div class="row article-actions">
+        <a class="button" href="#main"><ArrowUp size={15} aria-hidden="true" /> Back to top</a>
+      </div>
+      {related.length > 0 && (
+        <section aria-labelledby="related-research">
+          <h2 id="related-research">Related Blogs</h2>
+          {related.map((entry) => <ArticleCard article={articleSummary(entry)} />)}
+        </section>
+      )}
+    </article>
+    {(toc.length > 0 || linkedNodes.length > 0) && (
+      <nav class="toc" aria-label="Article navigation">
+        {toc.length > 0 && (
+          <>
+            <strong class="mono card-meta">On this page</strong>
+            <ul>{toc.map(({ depth, slug, text }) =>
+              <li class:list={{ nested: depth > minDepth }}><a href={`#${slug}`}>{text}</a></li>
+            )}</ul>
+          </>
+        )}
+        {linkedNodes.length > 0 && (
+          <>
+            <strong class="mono card-meta">Related roadmap</strong>
+            <ul>{linkedNodes.map((node) => <li>
+              <a href={milestoneUrl(node.id)}>{node.title} <ArrowUpRight size={12} aria-hidden="true" /></a>
+            </li>)}</ul>
+          </>
+        )}
+      </nav>
+    )}
+  </div>
+  <CodeBlockControls />
+</WorkspaceLayout>
+)}
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('#reading-mode');
+  if (toggle) {
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      const on = document.body.classList.toggle('reading-mode');
+      toggle.setAttribute('aria-pressed', String(on));
+    });
+  }
+</script>
+
+<style>
+  .reader-no-toc { grid-template-columns: 1fr; }
+  .article-actions { margin: 25px 0; }
+  .article-dek { max-width: var(--reading-width); }
+</style>

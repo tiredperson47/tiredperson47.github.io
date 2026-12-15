@@ -1,0 +1,12 @@
+---
+import { ArrowUpRight } from 'lucide-react';
+import WorkspaceLayout from '../layouts/WorkspaceLayout.astro';
+import { profile } from '../config/site.mjs';
+---
+<WorkspaceLayout title="Contact" trail="contact" description="Find Ryan Wong on GitHub, LinkedIn, and X.">
+  <h1>Contact</h1>
+  <p class="muted">Connect with me about security research or professional opportunities.</p>
+  <div class="row">
+    {profile.links.map(({ label, href }) => <a class="button" href={href}>{label} <ArrowUpRight size={16} aria-hidden="true" /></a>)}
+  </div>
+</WorkspaceLayout>

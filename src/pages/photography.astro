@@ -1,0 +1,24 @@
+---
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import WorkspaceLayout from '../layouts/WorkspaceLayout.astro';
+import Gallery from '../features/photography/Gallery';
+import records from '../data/photography/gallery.json';
+
+const images = import.meta.glob<ImageMetadata>('../assets/photography/*', { eager: true, import: 'default' });
+const photos = await Promise.all(records.map(async (photo) => {
+  const name = photo.url.split('/').at(-1);
+  const original = images[`../assets/photography/${name}`];
+  if (!original) throw new Error(`Missing photo: ${photo.url}`);
+  const [thumbnail, detail] = await Promise.all([
+    getImage({ src: original, width: Math.min(760, original.width), format: 'webp' }),
+    getImage({ src: original, width: Math.min(1800, original.width), format: 'webp' }),
+  ]);
+  return { ...photo, thumbnail: thumbnail.src, detail: detail.src };
+}));
+---
+<WorkspaceLayout title="Photography" trail="photography" description="Photography by Ryan Wong, with notes on the places, equipment, and settings behind each image.">
+  <h1>Photography</h1>
+  <p class="muted">A collection of moments, places, and perspectives.</p>
+  <Gallery photos={photos} client:load />
+</WorkspaceLayout>

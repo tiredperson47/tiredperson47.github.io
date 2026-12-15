@@ -1,0 +1,19 @@
+---
+import { ArrowUpRight, FileText } from 'lucide-react';
+import WorkspaceLayout from '../layouts/WorkspaceLayout.astro';
+import { profile } from '../config/site.mjs';
+import { publicMilestones, milestoneUrl } from '../data/roadmap';
+const nodes = publicMilestones();
+const experience = nodes.filter(({ type }) => type === 'employment' || type === 'organization').reverse();
+const training = nodes.filter(({ type, status }) => type === 'certification' && status === 'completed');
+---
+<WorkspaceLayout title="Résumé" trail="résumé" description="Ryan Wong’s résumé, offensive security experience, and technical training.">
+  <div class="row between">
+    <div><h1>{profile.name}</h1><p class="accent">{profile.specialty}</p></div>
+    <a class="button primary" href={profile.resume}><FileText size={17} aria-hidden="true" /> Open résumé (PDF) <ArrowUpRight size={15} aria-hidden="true" /></a>
+  </div>
+  <h2>Experience</h2>
+  {experience.map((node) => <article class="card"><h3>{node.title}</h3><p>{node.description}</p></article>)}
+  <h2>Training and certifications</h2>
+  <div class="row tags">{training.map((node) => <a class="tag" href={milestoneUrl(node.id)}>{node.title}</a>)}</div>
+</WorkspaceLayout>
